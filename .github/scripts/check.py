@@ -3,14 +3,15 @@
 
   check.py OLD NEW      prints one line per problem
 """
-import re, subprocess, sys
+import os, re, subprocess, sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".claude/skills/reminders/scripts"))
 import remind
 
-DIRECT = ("raw/", "state/now.md")
+TEMPLATE = "agusbegue/second-brain-template"
+DIRECT = ("user/raw/", "user/state/now.md")
 APPROVED = re.compile(r"me:|Merge pull request #|.*\(#\d+\)$")   # the owner's own edit, or a merged pull request
 
 
@@ -25,14 +26,25 @@ def changes(old, new, *paths):
 
 
 old, new = sys.argv[1:]
-problems = [f"{path} was changed or deleted. Nothing in raw/ ever is"
-            for kind, path in changes(old, new, "raw/") if kind != "A" and path != "raw/.gitkeep"]
+problems = [f"{path} was changed or deleted. Nothing in user/raw/ ever is"
+            for kind, path in changes(old, new, "user/raw/") if kind != "A" and path != "user/raw/.gitkeep"]
 
 for sha in git("rev-list", "--reverse", "--first-parent", f"{old}..{new}").split():
     if not APPROVED.match(git("log", "-1", "--format=%s", sha).strip()):
         problems += [f"{path} went straight to main in {sha[:7]}. It needs a pull request"
-                     for _, path in changes(f"{sha}^", sha) if not path.startswith(DIRECT)]
+                     for _, path in changes(f"{sha}^", sha) if path.startswith("user/") and not path.startswith(DIRECT)]
 
-problems += remind.read(git("show", f"{new}:state/now.md"))[2]
+# Outside user/, every file must be a version that exists in the template.
+if os.environ.get("GITHUB_REPOSITORY", "").lower() != TEMPLATE:
+    git("fetch", "--quiet", f"https://github.com/{TEMPLATE}.git", "main")
+    known = {line.split()[0] for line in git("rev-list", "--objects", "FETCH_HEAD").splitlines()}
+    current = set(git("ls-tree", "-r", "--name-only", "FETCH_HEAD").splitlines())
+    for kind, path in changes(old, new):
+        if path.startswith("user/"):
+            continue
+        if path in current if kind == "D" else git("rev-parse", f"{new}:{path}").strip() not in known:
+            problems.append(f"{path} is not from the template. Only user/ changes here; run Update from template to restore it")
+
+problems += remind.read(git("show", f"{new}:user/state/now.md"))[2]
 print("\n".join(f"- {p}" for p in problems))
 sys.exit(bool(problems))

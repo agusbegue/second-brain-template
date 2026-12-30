@@ -7,4 +7,4 @@
 ## What I want to let go of
 
 ## Looking back at last year
-A few lines, with a link to the full yearly review in `raw/`.
+A few lines, with a link to the full yearly review in `user/raw/`.

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Welcome a new owner, explain what this second brain can do, and create their islands and goals with them. Use when islands/ is empty, or when the owner asks to set up or add an island.
+description: Welcome a new owner, explain what this second brain can do, and create their islands and goals with them. Use when user/islands/ is empty, or when the owner asks to set up or add an island.
 ---
 # Setup
 
@@ -26,7 +26,7 @@ Explain the idea: the parts of life they value most, like the islands of persona
 
 ## 3. The year
 
-Ask what they want this year to be about, which islands need more attention, and what they want to let go of. This goes in `state/goals.md`.
+Ask what they want this year to be about, which islands need more attention, and what they want to let go of. This goes in `user/state/goals.md`.
 
 ## 4. Now
 
@@ -34,9 +34,9 @@ Ask what is on their mind these days, and if there is anything to do or be remin
 
 ## 5. Write it down
 
-- Save their answers, word for word, as the first thought in `raw/`.
-- On `main`, fill `state/now.md`, with `Time zone:` set to the matching name, such as `America/Bogota`. For reminders, follow the `reminders` skill.
-- Open one pull request titled `change: my islands`, with one page per island from `island-template.md` in this folder and with `state/goals.md`. Drop the template's explanations and the sections that do not fit. Name files in lowercase without accents. Do not invent anything; an empty section is fine.
+- Save their answers, word for word, as the first thought in `user/raw/`.
+- On `main`, fill `user/state/now.md`, with `Time zone:` set to the matching name, such as `America/Bogota`. For reminders, follow the `reminders` skill.
+- Open one pull request titled `review: my islands`, with one page per island from `island-template.md` in this folder and with `user/state/goals.md`. Drop the template's explanations and the sections that do not fit. Name files in lowercase without accents. Do not invent anything; an empty section is fine.
 - Show them what it says, change what they ask, and merge when they say so.
 
 ## 6. Finish

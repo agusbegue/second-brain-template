@@ -4,7 +4,7 @@ description: Add, change or remove reminders, one-time or repeating. Use when th
 ---
 # Reminders
 
-Reminders are lines under `## Reminders` in `state/now.md`. Edit them on `main` and commit as `now: <what>`. Use exactly this format:
+Reminders are lines under `## Reminders` in `user/state/now.md`. Edit them on `main` and commit as `now: <what>`. Use exactly this format:
 
 ```
 - 2026-12-31 09:00 wash the dishes
