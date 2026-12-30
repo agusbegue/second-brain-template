@@ -29,6 +29,7 @@ Use git, or the GitHub tools if you have them. **Capture** and **Now** save stra
 
 - Do not read any file. Save one new file on `main`: `user/raw/YYYY-MM/YYYY-MM-DD-slug.md`. The slug is 2 to 5 of their own words, lowercase, without accents.
 - Start the file with frontmatter: `date` (with the time, if you know it), `islands` (empty if none fits) and `summary`: one or two sentences on what the thought is about, as close as possible to what they said, so it is easy to find later.
+  - If the thought is about something they read, watched or heard, start `summary` with its exact title, the author or show, and the chapter or episode if they said it. Then say briefly what they took from it. Never guess a title, author, chapter or episode they didn't give.
 - Then write what they said, in their language and as close to their words as possible. Fix spelling and remove filler, repetition and false starts. Keep their tone, their doubts and every idea. Do not summarize, reorder or interpret.
 - Never edit or delete a file in `user/raw/`. Never save passwords or keys.
 
