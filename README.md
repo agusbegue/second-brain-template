@@ -14,7 +14,7 @@ A private place for your thoughts and feelings. You talk to Claude; it saves you
    Use only the GitHub tools, and only on that repository. Always read its AGENTS.md before anything else and follow it. If you cannot read it, say so and stop.
    ```
 
-3. **Connect the repository.** Click the GitHub connector, or go to **Project settings > Environment > Repositories on every thread > Add**, and choose `second-brain`.
+3. **Connect the repository.** Click the GitHub connector, or go to **Project settings > Environment > Repositories on every thread > Add**, and choose `second-brain`. If it isn't listed, [give the Claude app access to it on GitHub](https://github.com/apps/claude/installations/select_target).
 
 ## Start talking
 
