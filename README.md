@@ -18,4 +18,4 @@ A private place for your thoughts and feelings. You talk to Claude; it keeps you
 
 ## Start talking
 
-Open a chat in the project and say hi. Claude will ask you a few basic things about yourself to set everything up.
+Open a chat in the project and write `Set me up`. Claude will ask you a few basic things about yourself to set everything up.

@@ -9,7 +9,7 @@ sys.dont_write_bytecode = True
 import remind
 
 TEMPLATE = "agusbegue/second-brain-template"
-DIRECT = ("user/raw/", "user/state/now.md")
+DIRECT = ("user/raw/", "user/todos.md")
 APPROVED = re.compile(r"me:|Merge pull request #|.*\(#\d+\)$")   # the owner's own edit, or a merged pull request
 
 
@@ -43,6 +43,6 @@ if os.environ.get("GITHUB_REPOSITORY", "").lower() != TEMPLATE:
         if path in current if kind == "D" else git("rev-parse", f"{new}:{path}").strip() not in known:
             problems.append(f"{path} is not from the template. Only user/ changes here; run Update from template to restore it")
 
-problems += remind.read(git("show", f"{new}:user/state/now.md"))[2]
+problems += remind.read(git("show", f"{new}:user/todos.md"))[2]
 print("\n".join(f"- {p}" for p in problems))
 sys.exit(bool(problems))
