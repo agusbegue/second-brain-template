@@ -40,7 +40,7 @@ If Claude cannot find the repository, open GitHub > **Settings > Applications** 
 
 - **Your thoughts are only added,** never edited or deleted.
 - **Who can read this:** you, anyone you invite to the repository, and Claude when you talk to it. Do not use a work account for any of them, because your company manages those.
-- **To get the latest improvements,** open the **Actions** tab of your repository, choose **update**, and press **Run workflow**. It brings new rules and skills, and does not touch your thoughts or pages.
+- **To get the latest improvements,** open the **Actions** tab of your repository, choose **Update from template**, and press **Run workflow**. It brings new rules and skills, and does not touch your thoughts or pages.
 - **To change how it works,** edit the files on your computer and start the commit message with `me:`. An update replaces those edits.
 
 | | |

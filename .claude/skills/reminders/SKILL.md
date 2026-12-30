@@ -21,5 +21,5 @@ Confirm with the day, date and time, and say it arrives within the hour after th
 
 ## How they are sent
 
-`.github/workflows/remind.yml` runs `scripts/remind.py` from this folder every hour, at minute 7. The script prints what came due since the last run, and the workflow opens a GitHub issue for each one, which notifies the owner. Closing the issue means done.
+`.github/workflows/reminders.yml` runs `scripts/remind.py` from this folder every hour, at minute 7. The script prints what came due since the last run, and the workflow opens a GitHub issue for each one, which notifies the owner. Closing the issue means done.
 You cannot send a reminder yourself, and nothing more precise than an hour is possible.
