@@ -8,7 +8,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-NOW_FILE = Path(__file__).resolve().parents[4] / "user/state/now.md"
+NOW_FILE = Path(__file__).resolve().parents[2] / "user/state/now.md"
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 LINE = re.compile(r"- (\S+) (\d{2}):(\d{2}) (\S.*)")
 

@@ -21,7 +21,7 @@ jobs:
           runs="repos/$GITHUB_REPOSITORY/actions"
           now=$(gh api "$runs/runs/$GITHUB_RUN_ID" --jq .run_started_at)
           since=$(gh api "$runs/workflows/reminders.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].run_started_at // ""')
-          python3 .claude/skills/reminders/scripts/remind.py "$since" "$now" > due.txt
+          python3 .github/scripts/remind.py "$since" "$now" > due.txt
           # Each reminder becomes an issue that mentions you, and GitHub notifies you.
           # To send it another way, such as WhatsApp, replace the gh line.
           while IFS= read -r message; do

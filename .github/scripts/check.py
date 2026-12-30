@@ -4,10 +4,8 @@
   check.py OLD NEW      prints one line per problem
 """
 import os, re, subprocess, sys
-from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".claude/skills/reminders/scripts"))
 import remind
 
 TEMPLATE = "agusbegue/second-brain-template"

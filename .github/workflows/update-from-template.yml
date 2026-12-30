@@ -1,5 +1,5 @@
 name: Update from template
-# Brings the latest AGENTS.md, README.md, skills and scripts from the public template.
+# Brings the latest version of everything outside user/ from the public template.
 # Your thoughts and pages are not touched. Run it from the Actions tab.
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ jobs:
           TEMPLATE: https://github.com/AgusBegue/second-brain-template.git
         run: |
           git fetch --depth 1 "$TEMPLATE" main
-          git restore --source=FETCH_HEAD --staged --worktree -- AGENTS.md README.md .claude .github/scripts
+          git restore --source=FETCH_HEAD --staged --worktree -- . ':!user' ':!.github/workflows'
           # GitHub does not let a job change workflow files, so only say when they differ.
           git diff --quiet FETCH_HEAD -- .github/workflows ||
             echo "::warning::The template also has new files in .github/workflows. Copy those by hand."

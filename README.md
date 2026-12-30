@@ -1,6 +1,6 @@
 # Second brain
 
-A private place for your thoughts and feelings. You talk to Claude; it saves your exact words, helps you find them again, and shows you how things change over time.
+A private place for your thoughts and feelings. You talk to Claude; it keeps your words, helps you find them again, and shows you how things change over time.
 
 ## Setup
 
