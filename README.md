@@ -6,33 +6,41 @@ Your life is organized in **islands**: the parts you value, such as love, family
 
 ## Set up
 
-You need a GitHub account and a Claude account. It takes about 15 minutes, on a computer.
+You need a GitHub account and a personal Claude account; the free plans are enough. It takes about 15 minutes on a computer. Afterwards it also works in the Claude phone app.
 
-1. **Make your copy.** On this page, press **Use this template > Create a new repository**. Name it `second-brain` and choose **Private**. Do not use Fork: a fork of a public repository is always public.
-2. **Connect Claude to it.** In Claude, open **Customize > Connectors**, add a custom connector named `GitHub`, and use the address `https://api.githubcopilot.com/mcp/`. When GitHub asks which repositories, choose **only** your `second-brain`.
-3. **Create a project** in Claude called Second brain. Paste this in its instructions, with your GitHub user name:
+1. **Create your repository.** On this page, press **Use this template > Create a new repository**. Name it `second-brain` and choose **Private**. Do not use Fork: a fork of a public repository is always public.
+
+2. **Create a project in Claude** called Second brain. Paste this in its instructions, with your GitHub user name:
 
    ```
-   My second brain is the GitHub repository YOUR-USER/second-brain. Use the GitHub connector, and only that repository.
-   At the start of each chat, read AGENTS.md there and follow it. If you cannot read it, tell me and do not pretend to save anything.
-   When I share a thought, save it first, then talk with me about it if I want to.
+   You are my second brain manager. The source of truth is the GitHub repository YOUR-USER/second-brain.
+   Use only the GitHub tools, and only on that repository.
+   Always read its AGENTS.md before anything else and follow it. If you cannot read it, say so and stop.
    ```
-4. **Start a chat in that project**, turn on the GitHub connector, and write: `Set me up`.
 
-Claude asks about your islands and creates your first pages. After that it also works from your phone: open the project and talk.
+3. **Connect GitHub to Claude.** Open **Customize > Connectors** and add a custom connector. Name: `GitHub`. Address: `https://api.githubcopilot.com/mcp/`. Sign in, and when GitHub asks which repositories, choose **only** `second-brain`. Do not use the GitHub option built into Claude: it can only read.
+
+4. **Start.** Open a chat in the project, check that the GitHub connector is on, and write `Set me up`. Claude explains what it can do and creates your first pages with you.
+
+Two extras, for later:
+
+- **Reminders on your phone:** install the GitHub app and allow notifications. Without it, they arrive by email.
+- **More safety:** in the connector's settings, block the tool `delete_file`.
+
+If Claude cannot find the repository, open GitHub > **Settings > Applications** and check that the Claude connector has access to `second-brain`.
 
 ## Use
 
 - **Any time:** say or paste what is on your mind.
-- **When you feel like it:** "Let's do a review." Claude reads what is new, talks with you, and proposes changes to your pages. Nothing changes until you say "merge".
+- **When you feel like it:** "Let's do a review." It reads what is new, talks with you, and proposes changes to your pages. They change only when you say "merge".
 - **Look back:** "What was I thinking about work in March?"
 - **Reminders:** "Remind me tomorrow at 9 to call Ana." GitHub checks once an hour and notifies you by email, or on your phone if you have the GitHub app.
 
 ## Good to know
 
-- **Your thoughts are never edited or deleted** by Claude, only added.
-- **Who can read this:** you, anyone you invite to the repository, and Claude when you talk to it. Do not use a work Claude or GitHub account for it, because your company manages those.
-- **To change how it works**, edit the files on your computer and start the commit message with `me:`.
+- **Your thoughts are only added,** never edited or deleted.
+- **Who can read this:** you, anyone you invite to the repository, and Claude when you talk to it. Do not use a work account for any of them, because your company manages those.
+- **To change how it works,** edit the files on your computer and start the commit message with `me:`.
 
 | | |
 |---|---|
