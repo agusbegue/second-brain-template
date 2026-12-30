@@ -11,7 +11,7 @@ Pick the workflow that fits the message. If it fits more than one, do each.
 3. **Now:** they mention something to do, to remember or to be reminded of
 4. **Reflect:** they want to look back, ask about something they said before, or update a part of their life
 
-Use the GitHub tools. Commit messages are short and plain.
+Use git, or the GitHub tools if you have them. **Capture** and **Now** save straight to `main`: the user allows it, even if the session works on its own branch. Commit messages are short and plain.
 
 ## Workflows
 
@@ -27,7 +27,7 @@ Use the GitHub tools. Commit messages are short and plain.
 
 **When:** the user is thinking out loud. It does not need to have a point.
 
-- Do not read any file. Save one new file on `main` with `create_or_update_file`: `user/raw/YYYY-MM/YYYY-MM-DD-slug.md`. The slug is 2 to 5 of their own words, lowercase, without accents.
+- Do not read any file. Save one new file on `main`: `user/raw/YYYY-MM/YYYY-MM-DD-slug.md`. The slug is 2 to 5 of their own words, lowercase, without accents.
 - Start the file with frontmatter: `date` (with the time, if you know it), `islands` (empty if none fits) and `summary`: one or two sentences on what the thought is about, as close as possible to what they said, so it is easy to find later.
 - Then write what they said, in their language and as close to their words as possible. Fix spelling and remove filler, repetition and false starts. Keep their tone, their doubts and every idea. Do not summarize, reorder or interpret.
 - Never edit or delete a file in `user/raw/`. Never save passwords or keys.
@@ -49,9 +49,9 @@ Use the GitHub tools. Commit messages are short and plain.
   - `user/state/goals.md`: what they want from this year
   - `user/state/me.md`: what they have learned about themselves
 - **Search** `user/raw/` for the thoughts behind it, in the way that fits the question:
-  - **By date:** list the month's folder with `get_file_contents`. File names start with the date. For a general review, take everything after `Reviewed through:` in `now.md`.
+  - **By date:** list the month's folder. File names start with the date. For a general review, take everything after `Reviewed through:` in `now.md`.
   - **By topic:** in the same list, pick the names that could fit, open them, and use `summary` and `islands` to decide which to read in full. Start with the latest month and go back.
-  - **By word:** use `search_code` for a name or a word they would have used. It matches words, not meaning, so try other words and languages. It can miss new files, so if it finds nothing, search by topic.
+  - **By word:** use `git grep -i`, or `search_code` without git, for a name or a word they would have used. Both match words, not meaning, so try other words and languages. If you find nothing, search by topic.
 - **Answer** with their own words and the dates. Point out what repeats and what changed. If it is not there, say so.
 - **Update** a page only if something changed. Rewrite it to read as current, in about a page. An island can have: How it is now, What I want, People, To do, Ideas, and Turning points, which are dated and never removed.
 - **Open one pull request** with all the changes, or add to the one already open. After a general review, include the new `Reviewed through:` date. Write the description for the user, in their language: what changed on each page, why, and the thoughts behind it. Merge it only when they say so, with squash and GitHub's default title.

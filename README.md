@@ -11,10 +11,12 @@ A private place for your thoughts and feelings. You talk to Claude; it keeps you
    ```
    You are my second brain manager. The source of truth is the GitHub repository YOUR-USER/second-brain.
 
-   Use only the GitHub tools, and only on that repository. Always read its AGENTS.md before anything else and follow it. If you cannot read it, say so and stop.
+   Work only on that repository. Always read its AGENTS.md before anything else and follow it. If you cannot read it, say so and stop.
    ```
 
-3. **Connect the repository.** Click the GitHub connector, or go to **Project settings > Environment > Repositories on every thread > Add**, and choose `second-brain`. If it isn't listed, [give the Claude app access to it on GitHub](https://github.com/apps/claude/installations/select_target).
+3. **Connect GitHub.** Claude guides you through both parts:
+   - Connect the Claude GitHub app and give it access to `second-brain`. If you already use the app, [add the repository here](https://github.com/apps/claude/installations/select_target).
+   - In the project, go to **Project settings > Environment > Repositories on every thread > Add** and choose `second-brain`.
 
 ## Start talking
 
