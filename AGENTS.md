@@ -28,7 +28,7 @@ Use the GitHub tools. Commit messages are short and plain.
 **When:** the user is thinking out loud. It does not need to have a point.
 
 - Do not read any file. Save one new file on `main` with `create_or_update_file`: `user/raw/YYYY-MM/YYYY-MM-DD-slug.md`. The slug is 2 to 5 of their own words, lowercase, without accents.
-- Start the file with frontmatter: `date` (with the time, if you know it), `islands` (empty if none fits) and `summary`: one sentence on what the thought is about, as close as possible to what they said, so it is easy to find later.
+- Start the file with frontmatter: `date` (with the time, if you know it), `islands` (empty if none fits) and `summary`: one or two sentences on what the thought is about, as close as possible to what they said, so it is easy to find later.
 - Then write what they said, in their language and as close to their words as possible. Fix spelling and remove filler, repetition and false starts. Keep their tone, their doubts and every idea. Do not summarize, reorder or interpret.
 - Never edit or delete a file in `user/raw/`. Never save passwords or keys.
 
