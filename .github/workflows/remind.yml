@@ -1,0 +1,29 @@
+name: remind
+on:
+  schedule:
+    - cron: "7 * * * *"   # every hour, at minute 7
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency: remind
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # From the last good run to this one, so a late or skipped hour loses nothing.
+          runs="repos/$GITHUB_REPOSITORY/actions"
+          now=$(gh api "$runs/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          since=$(gh api "$runs/workflows/remind.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].run_started_at // ""')
+          python3 .claude/skills/reminders/scripts/remind.py "$since" "$now" > due.txt
+          # Each reminder becomes an issue that mentions you, and GitHub notifies you.
+          # To send it another way, such as WhatsApp, replace the gh line.
+          while IFS= read -r message; do
+            gh issue create --title "⏰ $message" --body "@$GITHUB_REPOSITORY_OWNER close this when it is done."
+          done < due.txt

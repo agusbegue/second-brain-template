@@ -1,0 +1,25 @@
+name: check
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || exit 0   # the very first push
+          python3 .github/scripts/check.py "$BEFORE" HEAD > problems.txt && exit 0
+          cat problems.txt
+          printf '\n@%s\n' "$GITHUB_REPOSITORY_OWNER" >> problems.txt
+          gh issue create --title "Check failed" --body-file problems.txt
+          exit 1
