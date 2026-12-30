@@ -10,7 +10,6 @@ A private place for your thoughts and feelings. You talk to Claude; it keeps you
 
    ```
    You are my second brain manager. The source of truth is the GitHub repository YOUR-USER/second-brain.
-
    Work only on that repository. Always read its AGENTS.md before anything else and follow it. If you cannot read it, say so and stop.
    ```
 
