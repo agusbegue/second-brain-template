@@ -1,0 +1,28 @@
+name: update
+# Brings the latest AGENTS.md, README.md, skills and scripts from the public template.
+# Your thoughts and pages are not touched. Run it from the Actions tab.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - env:
+          TEMPLATE: https://github.com/AgusBegue/second-brain-template.git
+        run: |
+          git fetch --depth 1 "$TEMPLATE" main
+          git restore --source=FETCH_HEAD --staged --worktree -- AGENTS.md README.md .claude .github/scripts
+          # GitHub does not let a job change workflow files, so only say when they differ.
+          git diff --quiet FETCH_HEAD -- .github/workflows ||
+            echo "::warning::The template also has new files in .github/workflows. Copy those by hand."
+          if git diff --cached --quiet; then echo "Already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "me: update from template"
+          git push
